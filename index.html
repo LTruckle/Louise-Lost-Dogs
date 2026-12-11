@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lost Dog Location Share</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        padding: 20px; 
+        max-width: 600px;
+        margin: auto;
+        line-height: 1.6;
+    }
+    h2 {
+        color: #333;
+    }
+    button { 
+        padding: 14px 22px; 
+        font-size: 18px; 
+        background-color: #0078D4;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #005A9E;
+    }
+    #output {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #444;
+    }
+</style>
+</head>
+<body>
+
+<h2>Help Return This Lost Dog</h2>
+
+<p>If you have found this dog, please tap the button below to share your location with the owner.</p>
+
+<button onclick="getLocation()">Send My Location</button>
+
+<p id="output"></p>
+  <script>
+function getLocation() {
+  const output = document.getElementById("output");
+
+  if (!navigator.geolocation) {
+    output.innerHTML = "Geolocation is not supported on this device.";
+    return;
+  }
+
+  output.innerHTML = "Requesting your location…";
+
+  navigator.geolocation.getCurrentPosition(showPosition, showError, {
+    enableHighAccuracy: true,
+    timeout: 10000
+  });
+}
+
+function showPosition(position) {
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+
+  const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+
+  window.location.href =
+    `mailto:ltruckle@yahoo.co.uk?subject=Lost Dog Location&body=My location: ${mapsLink}`;
+}
+
+function showError() {
+  document.getElementById("output").innerHTML =
+    "Unable to get your location. Please contact the owner directly.";
+}
+</script>
+
+</body>
+</html>
+  
